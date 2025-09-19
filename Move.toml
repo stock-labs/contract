@@ -1,0 +1,18 @@
+[package]
+name = "AptoStock"
+version = "1.0.0"
+authors = ["AptoStock Team"]
+
+[addresses]
+aptostock = "0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f"
+
+[dev-addresses]
+aptostock = "0x42"
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
+ 

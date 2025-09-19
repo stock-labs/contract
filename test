@@ -1,0 +1,44 @@
+aptos move run \
+  --function-id $MODULE_ADDR::synthetic_stock::deposit_usdc \
+  --args u64:100000000000 
+
+aptos move run \
+  --function-id $MODULE_ADDR::synthetic_stock::deposit_usdt \
+  --args u64:100000000000   
+
+aptos move view \
+  --function-id $MODULE_ADDR::synthetic_stock::get_user_collateral \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f"
+
+aptos move run \
+  --function-id $MODULE_ADDR::oracle::initialize \
+  --args u64:86400 
+
+aptos move run \
+  --function-id $MODULE_ADDR::synthetic_stock::initialize \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f" 
+
+aptos move run \
+  --function-id $MODULE_ADDR::oracle::authorize_feeder \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f" bool:true 
+
+
+aptos move run \
+  --function-id $MODULE_ADDR::oracle::update_price \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f" string:"AAPL" u64:15000000000 u64:5000000 
+
+
+
+aptos move run \
+  --function-id $MODULE_ADDR::synthetic_stock::add_stock \
+  --args string:"AAPL" u64:1500000 
+
+aptos move run \
+  --function-id $MODULE_ADDR::synthetic_stock::mint_stock \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f" string:"AAPL" u64:100000000 bool:true
+
+aptos move view \
+  --function-id $MODULE_ADDR::synthetic_stock::get_total_minted \
+  --args address:"0xcb853fa73130616fafb980eaa1eb79af7c1d110594bdbb4965d364eba318b01f" string:"AAPL"
+
+
